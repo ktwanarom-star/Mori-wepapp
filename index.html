@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mori-Tech Machinery WMS - Professional Edition</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        [v-cloak] { display: none; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f5f5f5; }
+        body.dark-theme { background-color: #1a1a1a; color: #fff; }
+        .professional-theme { color: #333; }
+        .dark-theme .professional-theme { color: #fff; }
+        .sidebar { background-color: #1a1a1a; color: #fff; }
+        .dark-theme .sidebar { background-color: #0a0a0a; }
+        .sidebar-item { padding: 12px 16px; cursor: pointer; transition: all 0.3s; border-left: 3px solid transparent; }
+        .sidebar-item:hover { background-color: #2a2a2a; }
+        .sidebar-item.active { background-color: #333; border-left-color: #0066cc; }
+        .header { background-color: #fff; border-bottom: 1px solid #ddd; }
+        .dark-theme .header { background-color: #1a1a1a; border-bottom-color: #333; }
+        .card { background-color: #fff; border: 1px solid #ddd; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .dark-theme .card { background-color: #2a2a2a; border-color: #444; color: #fff; }
+        .card:hover { box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+        .btn-primary { background-color: #0066cc; color: #fff; padding: 8px 16px; border-radius: 4px; border: none; cursor: pointer; transition: background 0.3s; }
+        .btn-primary:hover { background-color: #0052a3; }
+        .btn-secondary { background-color: #666; color: #fff; padding: 8px 16px; border-radius: 4px; border: none; cursor: pointer; transition: background 0.3s; }
+        .btn-secondary:hover { background-color: #555; }
+        .btn-danger { background-color: #cc0000; color: #fff; padding: 8px 16px; border-radius: 4px; border: none; cursor: pointer; transition: background 0.3s; }
+        .btn-danger:hover { background-color: #990000; }
+        .btn-success { background-color: #009900; color: #fff; padding: 8px 16px; border-radius: 4px; border: none; cursor: pointer; transition: background 0.3s; }
+        .btn-success:hover { background-color: #007700; }
+        .btn-warning { background-color: #ff9900; color: #fff; padding: 8px 16px; border-radius: 4px; border: none; cursor: pointer; transition: background 0.3s; }
+        .btn-warning:hover { background-color: #cc7700; }
+        .input-field { width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+        .dark-theme .input-field { background-color: #333; border-color: #555; color: #fff; }
+        .input-field:focus { outline: none; border-color: #0066cc; box-shadow: 0 0 4px rgba(0,102,204,0.3); }
+        .table-header { background-color: #f0f0f0; font-weight: bold; border-bottom: 2px solid #ddd; }
+        .dark-theme .table-header { background-color: #333; border-bottom-color: #555; }
+        .table-row { border-bottom: 1px solid #eee; }
+        .dark-theme .table-row { border-bottom-color: #444; }
+        .table-row:hover { background-color: #f9f9f9; }
+        .dark-theme .table-row:hover { background-color: #333; }
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal { background-color: #fff; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); max-width: 800px; width: 90%; max-height: 90vh; overflow-y: auto; }
+        .dark-theme .modal { background-color: #2a2a2a; color: #fff; }
+        .modal-header { background-color: #f0f0f0; padding: 16px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; }
+        .dark-theme .modal-header { background-color: #333; border-bottom-color: #555; }
+        .modal-body { padding: 20px; }
+        .modal-footer { background-color: #f0f0f0; padding: 16px; border-top: 1px solid #ddd; text-align: right; }
+        .dark-theme .modal-footer { background-color: #333; border-top-color: #555; }
+        .alert { padding: 12px 16px; border-radius: 4px; margin-bottom: 16px; }
+        .alert-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert-danger { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .badge { display: inline-block; padding: 4px 8px; border-radius: 3px; font-size: 12px; font-weight: bold; }
+        .badge-success { background-color: #d4edda; color: #155724; }
+        .badge-danger { background-color: #f8d7da; color: #721c24; }
+        .badge-warning { background-color: #fff3cd; color: #856404; }
+        .badge-info { background-color: #d1ecf1; color: #0c5460; }
+        .image-preview { width: 100px; height: 100px; object-fit: cover; border-radius: 4px; margin: 4px; border: 1px solid #ddd; }
+        .image-gallery { display: flex; flex-wrap: wrap; gap: 8px; }
+        .loading { display: inline-block; width: 16px; height: 16px; border: 2px solid #f3f3f3; border-top: 2px solid #0066cc; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .catalog-card {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease-in-out;
+        }
+        .dark-theme .catalog-card { border-color: #444; background-color: #2a2a2a; }
+        .catalog-card:hover {
+            transform: translateY(-5px);
+        }
+        .catalog-card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+        .catalog-card-body {
+            padding: 16px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .catalog-card-title {
+            font-weight: bold;
+            font-size: 1.125rem;
+            margin-bottom: 8px;
+        }
+        .catalog-card-text {
+            font-size: 0.875rem;
+            color: #555;
+            margin-bottom: 4px;
+        }
+        .dark-theme .catalog-card-text { color: #aaa; }
+        .catalog-card-actions {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .dark-theme .catalog-card-actions { border-top-color: #444; }
+        .btn-sm { padding: 6px 12px; font-size: 12px; }
+        .machine-group {
+            border: 2px solid #0066cc;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            background-color: #f9f9f9;
+        }
+        .dark-theme .machine-group { background-color: #333; border-color: #0088ff; }
+        .machine-main {
+            background-color: #fff;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            border-left: 4px solid #0066cc;
+        }
+        .dark-theme .machine-main { background-color: #2a2a2a; }
+        .machine-accessories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 8px;
+        }
+        .machine-accessory {
+            background-color: #f0f0f0;
+            padding: 8px;
+            border-radius: 4px;
+            border-left: 3px solid #666;
+            font-size: 0.875rem;
+        }
+        .dark-theme .machine-accessory { background-color: #444; }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body class="professional-theme">
+    <div id="app" v-cloak>
+        <!-- Login Page -->
+        <div v-if="!isLoggedIn" class="min-h-screen flex items-center justify-center bg-gray-100">
+            <div class="card p-8 w-full max-w-md">
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl font-bold mb-2">Mori-Tech WMS</h1>
+                    <p class="text-gray-600">[[ isSignup ? 'สร้างบัญชีใหม่' : 'เข้าสู่ระบบ' ]]</p>
+                </div>
+                
+                <div v-if="message" :class="'alert ' + (message.type === 'error' ? 'alert-danger' : 'alert-success')">
+                    [[ message.text ]]
+                </div>
+                
+                <form @submit.prevent="isSignup ? handleSignup() : handleLogin()" class="space-y-4">
+                    <div v-if="isSignup">
+                        <label class="block text-sm font-medium mb-1">ชื่อผู้ใช้</label>
+                        <input v-model="authForm.username" type="text" required class="input-field">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">อีเมล</label>
+                        <input v-model="authForm.email" type="email" required class="input-field">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">รหัสผ่าน</label>
+                        <input v-model="authForm.password" type="password" required class="input-field">
+                    </div>
+                    <button type="submit" class="btn-primary w-full">
+                        [[ isSignup ? 'ลงทะเบียน' : 'เข้าสู่ระบบ' ]]
+                    </button>
+                </form>
+                
+                <div class="text-center mt-6">
+                    <button @click="isSignup = !isSignup" class="text-sm text-blue-600 hover:underline">
+                        [[ isSignup ? 'มีบัญชีแล้ว? เข้าสู่ระบบ' : 'ยังไม่มีบัญชี? ลงทะเบียน' ]]
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div v-else class="flex h-screen">
+            <!-- Sidebar -->
+            <aside class="sidebar w-64 flex flex-col fixed h-full">
+                <div class="p-6 border-b border-gray-700">
+                    <h2 class="text-xl font-bold">Mori-Tech WMS</h2>
+                    <p class="text-xs text-gray-400 mt-1">Professional v6.0</p>
+                </div>
+                
+                <nav class="flex-1 overflow-y-auto p-4 space-y-1">
+                    <div @click="currentPage = 'dashboard'" :class="currentPage === 'dashboard' ? 'active' : ''" class="sidebar-item">
+                        <i class="fas fa-chart-line mr-3"></i> Dashboard
+                    </div>
+                    
+                    <div class="text-xs font-bold text-gray-500 uppercase mt-4 mb-2 px-4">คลังสินค้า</div>
+                    <div @click="currentPage = 'products'" :class="currentPage === 'products' ? 'active' : ''" class="sidebar-item">
+                        <i class="fas fa-boxes mr-3"></i> สินค้า
+                    </div>
+                    <div @click="currentPage = 'machines'" :class="currentPage === 'machines' ? 'active' : ''" class="sidebar-item">
+                        <i class="fas fa-cogs mr-3"></i> เครื่องจักร
+                    </div>
+                    
+                    <div class="text-xs font-bold text-gray-500 uppercase mt-4 mb-2 px-4">ธุรกรรม</div>
+                    <div @click="currentPage = 'receiving'" :class="currentPage === 'receiving' ? 'active' : ''" class="sidebar-item">
+                        <i class="fas fa-arrow-down mr-3"></i> รับเข้า
+                    </div>
+                    <div @click="currentPage = 'dispensing'" :class="currentPage === 'dispensing' ? 'active' : ''" class="sidebar-item">
+                        <i class="fas fa-arrow-up mr-3"></i> เบิกออก
+                    </div>
+                    <div @click="currentPage = 'sourcing'" :class="currentPage === 'sourcing' ? 'active' : ''" class="sidebar-item">
+                        <i class="fas fa-search mr-3"></i> ร้องขอ
+                    </div>
+                    
+                    <div class="text-xs font-bold text-gray-500 uppercase mt-4 mb-2 px-4">รายงาน</div>
+                    <div @click="currentPage = 'reports'" :class="currentPage === 'reports' ? 'active' : ''" class="sidebar-item">
+                        <i class="fas fa-file-excel mr-3"></i> รายงาน
+                    </div>
+                    <div @click="currentPage = 'history'" :class="currentPage === 'history' ? 'active' : ''" class="sidebar-item">
+                        <i class="fas fa-history mr-3"></i> ประวัติ
+                    </div>
+                    
+                    <div class="text-xs font-bold text-gray-500 uppercase mt-4 mb-2 px-4">ระบบ</div>
+                    <div @click="currentPage = 'settings'" :class="currentPage === 'settings' ? 'active' : ''" class="sidebar-item">
+                        <i class="fas fa-cog mr-3"></i> ตั้งค่า
+                    </div>
+                </nav>
+                
+                <div class="p-4 border-t border-gray-700">
+                    <div class="mb-4">
+                        <p class="text-sm font-medium">[[ user.username ]]</p>
+                        <p class="text-xs text-gray-400">[[ user.role ]]</p>
+                    </div>
+                    <button @click="handleLogout" class="btn-secondary w-full text-sm">
+                        <i class="fas fa-sign-out-alt mr-2"></i> ออกจากระบบ
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="flex-1 ml-64 overflow-auto">
+                <!-- Header -->
+                <div class="header sticky top-0 z-10 px-8 py-4 flex justify-between items-center">
+                    <h1 class="text-2xl font-bold">[[ getPageTitle() ]]</h1>
+                    <div class="text-sm text-gray-600">
+                        <i class="fas fa-clock mr-2"></i> [[ getCurrentTime() ]]
+                    </div>
+                </div>
+
+                <!-- Content Area -->
+                <div class="p-8">
+                    <!-- Dashboard -->
+                    <div v-if="currentPage === 'dashboard'" class="space-y-6">
+                        <div class="grid grid-cols-4 gap-4">
+                            <div class="card p-6 text-center">
+                                <div class="text-3xl font-bold text-blue-600">[[ dashboardData.product_count ]]</div>
+                                <div class="text-sm text-gray-600 mt-2">รายการสินค้า</div>
+                            </div>
+                            <div class="card p-6 text-center">
+                                <div class="text-3xl font-bold text-blue-600">[[ dashboardData.machine_count ]]</div>
+                                <div class="text-sm text-gray-600 mt-2">เครื่องจักร</div>
+                            </div>
+                            <div class="card p-6 text-center cursor-pointer hover:shadow-lg" @click="showLowStockModal = true">
+                                <div class="text-3xl font-bold text-red-600">[[ dashboardData.low_stock_count ]]</div>
+                                <div class="text-sm text-gray-600 mt-2">สินค้าใกล้หมด (คลิกดู)</div>
+                            </div>
+                            <div class="card p-6 text-center">
+                                <div class="text-3xl font-bold text-green-600">[[ dashboardData.dispense_count ]]</div>
+                                <div class="text-sm text-gray-600 mt-2">เบิกเดือนนี้</div>
+                            </div>
+                        </div>
+
+                        <!-- Charts Grid (6 Charts) -->
+                        <div class="card p-6">
+                            <h3 class="text-lg font-bold mb-4">สถิติและแผนภูมิการเบิกจ่าย</h3>
+                            <div class="grid grid-cols-3 gap-4">
+                                <!-- Chart 1: Product Dispensing -->
+                                <div class="card p-4">
+                                    <h4 class="text-sm font-bold mb-2">การเบิกสินค้า</h4>
+                                    <div class="chart-container" style="height: 250px;">
+                                        <canvas id="productDispensingChart"></canvas>
+                                    </div>
+                                </div>
+                                
+                                <!-- Chart 2: Machine Dispensing -->
+                                <div class="card p-4">
+                                    <h4 class="text-sm font-bold mb-2">การเบิกเครื่องจักร</h4>
+                                    <div class="chart-container" style="height: 250px;">
+                                        <canvas id="machineDispensingChart"></canvas>
+                                    </div>
+                                </div>
+                                
+                                <!-- Chart 3: Monthly Transactions -->
+                                <div class="card p-4">
+                                    <h4 class="text-sm font-bold mb-2">รับเข้า vs เบิกออก</h4>
+                                    <div class="chart-container" style="height: 250px;">
+                                        <canvas id="monthlyTransactionChart"></canvas>
+                                    </div>
+                                </div>
+                                
+                                <!-- Chart 4: Stock Status -->
+                                <div class="card p-4">
+                                    <h4 class="text-sm font-bold mb-2">สถานะสต็อก</h4>
+                                    <div class="chart-container" style="height: 250px;">
+                                        <canvas id="stockStatusChart"></canvas>
+                                    </div>
+                                </div>
+                                
+                                <!-- Chart 5: Item Condition -->
+                                <div class="card p-4">
+                                    <h4 class="text-sm font-bold mb-2">สภาพสินค้า</h4>
+                                    <div class="chart-container" style="height: 250px;">
+                                        <canvas id="conditionChart"></canvas>
+                                    </div>
+                                </div>
+                                
+                                <!-- Chart 6: Top User Activity -->
+                                <div class="card p-4">
+                                    <h4 class="text-sm font-bold mb-2">ผู้ใช้ที่ทำรายการมากที่สุด</h4>
+                                    <div style="padding: 20px; text-align: center;">
+                                        <div class="text-3xl font-bold text-blue-600">[[ dashboardData.top_user.count ]]</div>
+                                        <div class="text-sm text-gray-600 mt-2">รายการ</div>
+                                        <div class="text-lg font-bold mt-4">[[ dashboardData.top_user.name ]]</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Summary Stats -->
+                        <div class="grid grid-cols-6 gap-4">
+                            <div class="card p-4 text-center">
+                                <div class="text-2xl font-bold text-green-600">[[ dashboardData.receive_count ]]</div>
+                                <div class="text-xs text-gray-600 mt-1">รับเข้าเดือนนี้</div>
+                            </div>
+                            <div class="card p-4 text-center">
+                                <div class="text-2xl font-bold text-blue-600">[[ dashboardData.in_stock_products ]]</div>
+                                <div class="text-xs text-gray-600 mt-1">สินค้ามีสต็อก</div>
+                            </div>
+                            <div class="card p-4 text-center">
+                                <div class="text-2xl font-bold text-purple-600">[[ dashboardData.in_stock_machines ]]</div>
+                                <div class="text-xs text-gray-600 mt-1">เครื่องจักรมีสต็อก</div>
+                            </div>
+                            <div class="card p-4 text-center">
+                                <div class="text-2xl font-bold text-orange-600">[[ dashboardData.total_items ]]</div>
+                                <div class="text-xs text-gray-600 mt-1">รวมสินค้าทั้งหมด</div>
+                            </div>
+                            <div class="card p-4 text-center">
+                                <div class="text-2xl font-bold text-yellow-600">[[ dashboardData.condition_stats.good || 0 ]]</div>
+                                <div class="text-xs text-gray-600 mt-1">สินค้าสภาพดี</div>
+                            </div>
+                            <div class="card p-4 text-center">
+                                <div class="text-2xl font-bold text-red-600">[[ dashboardData.condition_stats.damaged || 0 ]]</div>
+                                <div class="text-xs text-gray-600 mt-1">สินค้าเสียหาย</div>
+                            </div>
+                        </div>
+
+                        <div class="card p-6">
+                            <h3 class="text-lg font-bold mb-4">ดาวน์โหลดรายงาน</h3>
+                            <div class="grid grid-cols-4 gap-4">
+                                <button @click="downloadReport('/api/reports/inventory/products')" class="btn-success w-full">
+                                    <i class="fas fa-download mr-2"></i> สต็อกสินค้า
+                                </button>
+                                <button @click="downloadReport('/api/reports/inventory/machines')" class="btn-success w-full">
+                                    <i class="fas fa-download mr-2"></i> สต็อกเครื่องจักร
+                                </button>
+                                <button @click="downloadReport('/api/reports/transactions/products')" class="btn-success w-full">
+                                    <i class="fas fa-download mr-2"></i> ประวัติสินค้า
+                                </button>
+                                <button @click="downloadReport('/api/reports/transactions/machines')" class="btn-success w-full">
+                                    <i class="fas fa-download mr-2"></i> ประวัติเครื่องจักร
+                                </button>
+                                <button @click="downloadReport('/api/reports/transactions/all')" class="btn-success w-full">
+                                    <i class="fas fa-download mr-2"></i> ประวัติทั้งหมด
+                                </button>
+                                <button @click="downloadDashboardPDF" class="btn-warning w-full">
+                                    <i class="fas fa-file-pdf mr-2"></i> Dashboard PDF
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Page -->
+                    <div v-if="currentPage === 'products'" class="space-y-6">
+                        <div class="flex justify-between items-center">
+                            <input v-model="searchQuery" type="text" placeholder="ค้นหา..." class="input-field w-64">
+                            <button @click="showProductModal = true; editingProduct = false; productForm = { id: null, code: '', name: '', type: 'product', stock: 0, unit: 'pcs', location: '', reorder_point: 0 }" class="btn-primary">
+                                <i class="fas fa-plus mr-2"></i> เพิ่มสินค้า
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                            <div v-for="p in filteredProducts" :key="p.id" class="catalog-card">
+                                <img :src="p.image_urls && p.image_urls.length > 0 ? p.image_urls[0] : '/uploads/placeholder.png'" alt="Product Image" class="catalog-card-image">
+                                <div class="catalog-card-body">
+                                    <div class="catalog-card-title">[[ p.name ]]</div>
+                                    <div class="catalog-card-text">รหัส: [[ p.code ]]</div>
+                                    <div class="catalog-card-text">ประเภท: <span :class="'badge ' + (p.type === 'product' ? 'badge-info' : 'badge-warning')">[[ p.type ]]</span></div>
+                                    <div class="catalog-card-text">สต็อก: [[ p.stock ]] [[ p.unit ]]</div>
+                                    <div class="catalog-card-text">ตำแหน่ง: [[ p.location ]]</div>
+                                    <div class="catalog-card-actions">
+                                        <button @click="editProduct(p)" class="btn-secondary btn-sm flex-1">
+                                            <i class="fas fa-edit"></i> แก้ไข
+                                        </button>
+                                        <button @click="prepareTransaction(p.id, 'product', p.unit, 'receiving')" class="btn-success btn-sm flex-1">
+                                            <i class="fas fa-arrow-down"></i> รับเข้า
+                                        </button>
+                                        <button @click="prepareTransaction(p.id, 'product', p.unit, 'dispensing')" class="btn-danger btn-sm flex-1">
+                                            <i class="fas fa-arrow-up"></i> เบิกออก
+                                        </button>
+                                        <button @click="deleteProduct(p.id)" class="btn-danger btn-sm flex-1">
+                                            <i class="fas fa-trash"></i> ลบ
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Machines Page (Grouped by Main Machine) -->
+                    <div v-if="currentPage === 'machines'" class="space-y-6">
+                        <div class="flex justify-between items-center">
+                            <input v-model="searchQuery" type="text" placeholder="ค้นหา..." class="input-field w-64">
+                            <button @click="showMachineModal = true; editingMachine = false; machineForm = { id: null, sn: '', model: '', name: '', stock: 1, location: '', parent_id: null }" class="btn-primary">
+                                <i class="fas fa-plus mr-2"></i> เพิ่มเครื่องจักร
+                            </button>
+                        </div>
+
+                        <!-- Main Machines with Accessories -->
+                        <div v-for="m in mainMachines" :key="m.id" class="machine-group">
+                            <div class="machine-main">
+                                <div class="flex justify-between items-start gap-4">
+                                    <!-- Main Machine Image -->
+                                    <div style="flex-shrink: 0;">
+                                        <img :src="m.image_urls && m.image_urls.length > 0 ? m.image_urls[0] : '/uploads/placeholder.png'" alt="Machine Image" style="width: 140px; height: 140px; object-fit: cover; border-radius: 8px; border: 3px solid #0066cc;">
+                                    </div>
+                                    <div class="flex-1">
+                                        <h3 class="font-bold text-lg">[[ m.name ]]</h3>
+                                        <p class="text-sm">S/N: [[ m.sn ]] | Model: [[ m.model ]]</p>
+                                        <p class="text-sm">สต็อก: [[ m.stock ]] | ตำแหน่ง: [[ m.location ]]</p>
+                                    </div>
+                                    <div class="flex gap-2 flex-shrink-0">
+                                        <button @click="editMachine(m)" class="btn-secondary btn-sm">
+                                            <i class="fas fa-edit"></i> แก้ไข
+                                        </button>
+                                        <button @click="prepareTransaction(m.id, 'machine', 'unit', 'receiving')" class="btn-success btn-sm">
+                                            <i class="fas fa-arrow-down"></i> รับเข้า
+                                        </button>
+                                        <button @click="prepareTransaction(m.id, 'machine', 'unit', 'dispensing')" class="btn-danger btn-sm">
+                                            <i class="fas fa-arrow-up"></i> เบิกออก
+                                        </button>
+                                        <button @click="deleteMachine(m.id)" class="btn-danger btn-sm">
+                                            <i class="fas fa-trash"></i> ลบ
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Accessories -->
+                            <div v-if="getMachineAccessories(m.id).length > 0" class="machine-accessories">
+                                <div v-for="acc in getMachineAccessories(m.id)" :key="acc.id" class="machine-accessory">
+                                    <img :src="acc.image_urls && acc.image_urls.length > 0 ? acc.image_urls[0] : '/uploads/placeholder.png'" alt="Accessory Image" style="width: 100%; height: 100px; object-fit: cover; border-radius: 4px; margin-bottom: 8px;">
+                                    <div class="font-bold text-sm">[[ acc.name ]]</div>
+                                    <div class="text-xs">S/N: [[ acc.sn ]]</div>
+                                    <div class="text-xs">Model: [[ acc.model ]]</div>
+                                    <div class="text-xs">สต็อก: [[ acc.stock ]]</div>
+                                    <div class="mt-2 flex gap-1">
+                                        <button @click="editMachine(acc)" class="btn-secondary btn-sm flex-1">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button @click="deleteMachine(acc.id)" class="btn-danger btn-sm flex-1">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Receiving Page -->
+                    <div v-if="currentPage === 'receiving'" class="space-y-6">
+                        <h2 class="text-xl font-bold mb-4">บันทึกการรับเข้า</h2>
+                        <div class="card p-6 space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-1">ประเภทรายการ</label>
+                                <select v-model="txForm.item_type" @change="txForm.item_id = null" class="input-field">
+                                    <option value="product">สินค้า</option>
+                                    <option value="machine">เครื่องจักร</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">รายการ</label>
+                                <select v-model="txForm.item_id" @change="updateItemType" class="input-field">
+                                    <option :value="null">-- เลือกรายการ --</option>
+                                    <option v-if="txForm.item_type === 'product'" v-for="p in products" :value="p.id">[[ p.name ]] ([[ p.code ]])</option>
+                                    <option v-if="txForm.item_type === 'machine'" v-for="m in mainMachines" :value="m.id">[[ m.name ]] ([[ m.sn ]]) - Main Machine</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">จำนวน</label>
+                                    <input v-model="txForm.quantity" type="number" step="0.01" class="input-field">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">หน่วย</label>
+                                    <input v-model="txForm.unit" type="text" class="input-field" readonly>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">ผู้ส่ง</label>
+                                <input v-model="txForm.sender" type="text" class="input-field">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">ตำแหน่ง</label>
+                                <input v-model="txForm.location" type="text" class="input-field">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">สภาพ</label>
+                                <select v-model="txForm.condition" class="input-field">
+                                    <option value="good">ดี</option>
+                                    <option value="damaged">เสียหาย</option>
+                                    <option value="repair">ซ่อมแซม</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">รูปภาพ</label>
+                                <input @change="handleTxImages" type="file" multiple accept="image/*" class="input-field">
+                                <div class="image-gallery mt-2">
+                                    <img v-for="(img, idx) in txImages" :key="idx" :src="img.startsWith('/uploads') ? img : URL.createObjectURL(img)" class="image-preview">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">หมายเหตุ</label>
+                                <textarea v-model="txForm.note" class="input-field" rows="3"></textarea>
+                            </div>
+                            <button @click="saveTransaction('receiving')" class="btn-primary w-full">
+                                <i class="fas fa-save mr-2"></i> บันทึกการรับเข้า
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dispensing Page -->
+                    <div v-if="currentPage === 'dispensing'" class="space-y-6">
+                        <h2 class="text-xl font-bold mb-4">บันทึกการเบิกออก</h2>
+                        <div class="alert alert-info mb-4" style="background-color: #e3f2fd; padding: 12px; border-radius: 4px; border-left: 4px solid #2196F3;">
+                            <i class="fas fa-info-circle mr-2"></i> <strong>หมายเหตุ:</strong> เมื่อเบิกเครื่องจักรหลัก อุปกรณ์พ่วงทั้งหมดจะถูกตัดอย่างอัตโนมัติกันด้วย
+                        </div>
+                        <div class="card p-6 space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-1">ประเภทรายการ</label>
+                                <select v-model="txForm.item_type" @change="txForm.item_id = null" class="input-field">
+                                    <option value="product">สินค้า</option>
+                                    <option value="machine">เครื่องจักร</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">รายการ (Main Machine เท่านั้น)</label>
+                                <select v-model="txForm.item_id" @change="updateItemType" class="input-field">
+                                    <option :value="null">-- เลือกรายการ --</option>
+                                    <option v-if="txForm.item_type === 'product'" v-for="p in products" :value="p.id">[[ p.name ]] ([[ p.code ]])</option>
+                                    <option v-if="txForm.item_type === 'machine'" v-for="m in mainMachines" :value="m.id">[[ m.name ]] ([[ m.sn ]]) - Main Machine</option>
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">จำนวน</label>
+                                    <input v-model="txForm.quantity" type="number" step="0.01" class="input-field">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">หน่วย</label>
+                                    <input v-model="txForm.unit" type="text" class="input-field" readonly>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">ผู้รับ</label>
+                                <input v-model="txForm.receiver" type="text" class="input-field">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">ตำแหน่ง</label>
+                                <input v-model="txForm.location" type="text" class="input-field">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">สภาพ</label>
+                                <select v-model="txForm.condition" class="input-field">
+                                    <option value="good">ดี</option>
+                                    <option value="damaged">เสียหาย</option>
+                                    <option value="repair">ซ่อมแซม</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">รูปภาพ</label>
+                                <input @change="handleTxImages" type="file" multiple accept="image/*" class="input-field">
+                                <div class="image-gallery mt-2">
+                                    <img v-for="(img, idx) in txImages" :key="idx" :src="img.startsWith('/uploads') ? img : URL.createObjectURL(img)" class="image-preview">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">หมายเหตุ</label>
+                                <textarea v-model="txForm.note" class="input-field" rows="3"></textarea>
+                            </div>
+                            <button @click="saveTransaction('dispensing')" class="btn-primary w-full">
+                                <i class="fas fa-save mr-2"></i> บันทึกการเบิกออก
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sourcing Page -->
+                    <div v-if="currentPage === 'sourcing'" class="space-y-6">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-xl font-bold">การร้องขอ</h2>
+                            <button @click="showSourcingModal = true" class="btn-primary">
+                                <i class="fas fa-plus mr-2"></i> สร้างคำร้องขอ
+                            </button>
+                        </div>
+
+                        <div class="card overflow-hidden">
+                            <table class="w-full">
+                                <thead class="table-header">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left">รายการ</th>
+                                        <th class="px-6 py-3 text-left">ผู้ร้องขอ</th>
+                                        <th class="px-6 py-3 text-left">สถานะ</th>
+                                        <th class="px-6 py-3 text-left">หมายเหตุ</th>
+                                        <th class="px-6 py-3 text-left">วันที่</th>
+                                        <th class="px-6 py-3 text-center">การจัดการ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="s in sourcing" :key="s.id" class="table-row">
+                                        <td class="px-6 py-3">[[ s.item_name ]]</td>
+                                        <td class="px-6 py-3">[[ s.requester ]]</td>
+                                        <td class="px-6 py-3">
+                                            <span :class="'badge ' + (s.status === 'waiting' ? 'badge-warning' : s.status === 'completed' ? 'badge-success' : 'badge-danger')">
+                                                [[ s.status ]]
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-3">[[ s.note ]]</td>
+                                        <td class="px-6 py-3">[[ formatDate(s.timestamp) ]]</td>
+                                        <td class="px-6 py-3 text-center">
+                                            <button v-if="s.status === 'waiting'" @click="updateSourcingStatus(s.id, 'completed')" class="btn-success btn-sm mr-2">สำเร็จ</button>
+                                            <button v-if="s.status === 'waiting'" @click="updateSourcingStatus(s.id, 'cancelled')" class="btn-danger btn-sm">ยกเลิก</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Reports Page -->
+                    <div v-if="currentPage === 'reports'" class="space-y-6">
+                        <h2 class="text-xl font-bold mb-4">รายงาน</h2>
+                        <div class="card p-6">
+                            <h3 class="text-lg font-bold mb-4">ดาวน์โหลดรายงาน</h3>
+                            <div class="grid grid-cols-5 gap-4">
+                                <button @click="downloadReport('/api/reports/inventory/products')" class="btn-success w-full">
+                                    <i class="fas fa-download mr-2"></i> สต็อกสินค้า
+                                </button>
+                                <button @click="downloadReport('/api/reports/inventory/machines')" class="btn-success w-full">
+                                    <i class="fas fa-download mr-2"></i> สต็อกเครื่องจักร
+                                </button>
+                                <button @click="downloadReport('/api/reports/transactions/products')" class="btn-success w-full">
+                                    <i class="fas fa-download mr-2"></i> ประวัติสินค้า
+                                </button>
+                                <button @click="downloadReport('/api/reports/transactions/machines')" class="btn-success w-full">
+                                    <i class="fas fa-download mr-2"></i> ประวัติเครื่องจักร
+                                </button>
+                                <button @click="downloadReport('/api/reports/transactions/all')" class="btn-success w-full">
+                                    <i class="fas fa-download mr-2"></i> ประวัติทั้งหมด
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- History Page -->
+                    <div v-if="currentPage === 'history'" class="space-y-6">
+                        <h2 class="text-xl font-bold mb-4">ประวัติการทำรายการ</h2>
+                        <div class="card overflow-hidden">
+                            <table class="w-full">
+                                <thead class="table-header">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left">วันที่</th>
+                                        <th class="px-6 py-3 text-left">ผู้ทำรายการ</th>
+                                        <th class="px-6 py-3 text-left">การกระทำ</th>
+                                        <th class="px-6 py-3 text-left">รายการ</th>
+                                        <th class="px-6 py-3 text-left">รายละเอียด</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr v-for="tx in transactions" :key="tx.id" class="table-row">
+                                        <td class="px-6 py-3">[[ formatDate(tx.timestamp) ]]</td>
+                                        <td class="px-6 py-3">[[ tx.operator ]]</td>
+                                        <td class="px-6 py-3">
+                                            <span :class="'badge ' + (tx.type === 'receiving' ? 'badge-success' : 'badge-danger')">
+                                                [[ tx.type === 'receiving' ? 'รับเข้า' : 'เบิกออก' ]]
+                                            </span>
+                                        </td>
+                                        <td class="px-6 py-3">[[ getItemName(tx.item_id, tx.item_type) ]]</td>
+                                        <td class="px-6 py-3">[[ tx.quantity ]] [[ tx.unit ]] [[ tx.location ? 'ที่ ' + tx.location : '' ]] [[ tx.receiver ? 'ถึง ' + tx.receiver : '' ]] [[ tx.sender ? 'จาก ' + tx.sender : '' ]]</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Settings Page -->
+                    <div v-if="currentPage === 'settings'" class="space-y-6">
+                        <h2 class="text-xl font-bold mb-4">ตั้งค่า</h2>
+                        
+                        <div class="card p-6">
+                            <h3 class="text-lg font-bold mb-4">การตั้งค่าทั่วไป</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">ชื่อบริษัท</label>
+                                    <input v-model="settings.company_name" type="text" class="input-field">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">ภาษา</label>
+                                    <select v-model="settings.language" class="input-field">
+                                        <option value="th">ไทย</option>
+                                        <option value="en">English</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">ธีม</label>
+                                    <select v-model="settings.theme" @change="applyTheme" class="input-field">
+                                        <option value="light">สว่าง</option>
+                                        <option value="dark">มืด</option>
+                                    </select>
+                                </div>
+                                <button @click="saveSettings" class="btn-primary w-full">
+                                    <i class="fas fa-save mr-2"></i> บันทึกการตั้งค่า
+                                </button>
+                            </div>
+                        </div>
+
+                        <div v-if="user.role === 'admin'" class="card p-6">
+                            <h3 class="text-lg font-bold mb-4">การจัดการระบบ (Admin)</h3>
+                            <div class="space-y-4">
+                                <button @click="createBackup" class="btn-warning w-full">
+                                    <i class="fas fa-database mr-2"></i> สำรองข้อมูล
+                                </button>
+                                <button @click="factoryReset" class="btn-danger w-full" style="background-color: #cc0000;">
+                                    <i class="fas fa-exclamation-triangle mr-2"></i> รีเซ็ตค่าโรงงาน (ลบทั้งหมด)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Low Stock Modal -->
+        <div v-if="showLowStockModal" class="modal-overlay">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2 class="text-lg font-bold">สินค้าใกล้หมด</h2>
+                    <button @click="showLowStockModal = false" class="text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div v-if="dashboardData.low_stock && dashboardData.low_stock.length > 0" class="space-y-4">
+                        <div v-for="item in dashboardData.low_stock" :key="item.name" class="card p-4">
+                            <h4 class="font-bold">[[ item.name ]]</h4>
+                            <p class="text-sm">สต็อก: [[ item.stock ]] [[ item.unit ]]</p>
+                            <p class="text-sm">จุดสั่งซื้อ: [[ item.reorder_point ]] [[ item.unit ]]</p>
+                        </div>
+                    </div>
+                    <div v-else class="text-center py-8">
+                        <p class="text-gray-600">ไม่มีสินค้าใกล้หมด</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button @click="showLowStockModal = false" class="btn-secondary">ปิด</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Modal -->
+        <div v-if="showProductModal" class="modal-overlay">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2 class="text-lg font-bold">[[ editingProduct ? 'แก้ไขสินค้า' : 'เพิ่มสินค้า' ]]</h2>
+                    <button @click="showProductModal = false" class="text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">รหัสสินค้า</label>
+                            <input v-model="productForm.code" type="text" class="input-field">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">ชื่อสินค้า</label>
+                            <input v-model="productForm.name" type="text" class="input-field">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">ประเภท</label>
+                            <select v-model="productForm.type" class="input-field">
+                                <option value="product">สินค้า</option>
+                                <option value="tool">เครื่องมือ</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">หน่วย</label>
+                            <input v-model="productForm.unit" type="text" placeholder="pcs, m, kg, etc." class="input-field">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">จำนวน</label>
+                            <input v-model="productForm.stock" type="number" step="0.01" class="input-field">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">จุดสั่งซื้อ</label>
+                            <input v-model="productForm.reorder_point" type="number" step="0.01" class="input-field">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">ตำแหน่ง</label>
+                        <input v-model="productForm.location" type="text" class="input-field">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">รูปภาพ</label>
+                        <input @change="handleProductImages" type="file" multiple accept="image/*" class="input-field">
+                        <div class="image-gallery mt-2">
+                            <img v-for="(img, idx) in productImages" :key="idx" :src="img.startsWith('/uploads') ? img : URL.createObjectURL(img)" class="image-preview">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button @click="showProductModal = false" class="btn-secondary mr-2">ยกเลิก</button>
+                    <button @click="saveProduct" class="btn-primary">บันทึก</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Machine Modal -->
+        <div v-if="showMachineModal" class="modal-overlay">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2 class="text-lg font-bold">[[ editingMachine ? 'แก้ไขเครื่องจักร' : 'เพิ่มเครื่องจักร' ]]</h2>
+                    <button @click="showMachineModal = false" class="text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-1">S/N</label>
+                        <input v-model="machineForm.sn" type="text" class="input-field">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Model</label>
+                        <input v-model="machineForm.model" type="text" class="input-field">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">ชื่อเครื่องจักร</label>
+                        <input v-model="machineForm.name" type="text" class="input-field">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">เครื่องจักรหลัก</label>
+                        <select v-model="machineForm.parent_id" class="input-field">
+                            <option :value="null">-- เป็นเครื่องจักรหลัก --</option>
+                            <option v-for="m in machines.filter(x => !x.parent_id)" :key="m.id" :value="m.id">
+                                [[ m.name ]]
+                            </option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">ตำแหน่ง</label>
+                        <input v-model="machineForm.location" type="text" class="input-field">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">รูปภาพ</label>
+                        <input @change="handleMachineImages" type="file" multiple accept="image/*" class="input-field">
+                        <div class="image-gallery mt-2">
+                            <img v-for="(img, idx) in machineImages" :key="idx" :src="img.startsWith('/uploads') ? img : URL.createObjectURL(img)" class="image-preview">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button @click="showMachineModal = false" class="btn-secondary mr-2">ยกเลิก</button>
+                    <button @click="saveMachine" class="btn-primary">บันทึก</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sourcing Modal -->
+        <div v-if="showSourcingModal" class="modal-overlay">
+            <div class="modal">
+                <div class="modal-header">
+                    <h2 class="text-lg font-bold">สร้างคำร้องขอ</h2>
+                    <button @click="showSourcingModal = false" class="text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-1">รายการที่ต้องการ</label>
+                        <input v-model="sourcingForm.item_name" type="text" class="input-field">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">หมายเหตุ</label>
+                        <textarea v-model="sourcingForm.note" class="input-field" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button @click="showSourcingModal = false" class="btn-secondary mr-2">ยกเลิก</button>
+                    <button @click="saveSourcing" class="btn-primary">ส่งคำร้องขอ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+        createApp({
+            delimiters: ['[[', ']]'],
+            data() {
+                return {
+                    isLoggedIn: false,
+                    isSignup: false,
+                    user: {},
+                    authForm: { username: '', email: '', password: '' },
+                    message: null,
+                    currentPage: 'dashboard',
+                    searchQuery: '',
+                    
+                    products: [],
+                    machines: [],
+                    transactions: [],
+                    sourcing: [],
+                    dashboardData: {},
+                    settings: { language: 'th', theme: 'light', company_name: 'Mori-Tech' },
+                    
+                    showProductModal: false,
+                    editingProduct: false,
+                    productForm: { id: null, code: '', name: '', type: 'product', stock: 0, unit: 'pcs', location: '', reorder_point: 0 },
+                    productImages: [],
+                    
+                    showMachineModal: false,
+                    editingMachine: false,
+                    machineForm: { id: null, sn: '', model: '', name: '', stock: 1, location: '', parent_id: null },
+                    machineImages: [],
+                    
+                    showTransactionModal: false,
+                    txForm: { type: '', subtype: '', item_id: null, item_type: '', quantity: 1, unit: '', location: '', sender: '', receiver: '', condition: 'good', note: '' },
+                    txImages: [],
+                    
+                    showSourcingModal: false,
+                    sourcingForm: { item_id: null, item_type: 'product', item_name: '', note: '' },
+                    
+                    showLowStockModal: false,
+                    
+                    productDispensingChart: null,
+                    machineDispensingChart: null
+                }
+            },
+            computed: {
+                filteredProducts() {
+                    return this.products.filter(p => p.name.toLowerCase().includes(this.searchQuery.toLowerCase()) || p.code.toLowerCase().includes(this.searchQuery.toLowerCase()));
+                },
+                filteredMachines() {
+                    return this.machines.filter(m => m.name.toLowerCase().includes(this.searchQuery.toLowerCase()) || m.sn.toLowerCase().includes(this.searchQuery.toLowerCase()));
+                },
+                mainMachines() {
+                    return this.filteredMachines.filter(m => !m.parent_id);
+                }
+            },
+            mounted() {
+                this.checkAuth();
+                this.loadSettings();
+            },
+            methods: {
+                async checkAuth() {
+                    const res = await fetch('/api/auth/me');
+                    const data = await res.json();
+                    if (data.success) {
+                        this.isLoggedIn = true;
+                        this.user = data.user;
+                        this.loadAllData();
+                        setInterval(() => this.loadAllData(), 30000);
+                    }
+                },
+                async handleLogin() {
+                    const res = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(this.authForm)
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        this.isLoggedIn = true;
+                        this.user = data.user;
+                        this.loadAllData();
+                        this.showMessage('เข้าสู่ระบบสำเร็จ', 'success');
+                    } else {
+                        this.showMessage(data.message, 'error');
+                    }
+                },
+                async handleSignup() {
+                    const res = await fetch('/api/auth/signup', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(this.authForm)
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        this.showMessage('ลงทะเบียนสำเร็จ กรุณาเข้าสู่ระบบ', 'success');
+                        this.isSignup = false;
+                    } else {
+                        this.showMessage(data.message, 'error');
+                    }
+                },
+                async handleLogout() {
+                    await fetch('/api/auth/logout');
+                    this.isLoggedIn = false;
+                    this.user = {};
+                },
+                async loadAllData() {
+                    await Promise.all([
+                        this.loadDashboard(),
+                        this.loadProducts(),
+                        this.loadMachines(),
+                        this.loadTransactions(),
+                        this.loadSourcing()
+                    ]);
+                    this.$nextTick(() => this.initCharts());
+                },
+                async loadDashboard() {
+                    const res = await fetch('/api/dashboard');
+                    this.dashboardData = await res.json();
+                },
+                async loadProducts() {
+                    const res = await fetch('/api/products');
+                    this.products = await res.json();
+                },
+                async loadMachines() {
+                    const res = await fetch('/api/machines');
+                    this.machines = await res.json();
+                },
+                async loadTransactions() {
+                    const res = await fetch('/api/transactions');
+                    this.transactions = await res.json();
+                },
+                async loadSourcing() {
+                    const res = await fetch('/api/sourcing');
+                    this.sourcing = await res.json();
+                },
+                async loadSettings() {
+                    const res = await fetch('/api/settings');
+                    const data = await res.json();
+                    this.settings = { ...this.settings, ...data };
+                    this.applyTheme();
+                },
+                
+                // Product Methods
+                editProduct(p) {
+                    this.editingProduct = true;
+                    this.productForm = { ...p };
+                    this.productImages = p.image_urls || [];
+                    this.showProductModal = true;
+                },
+                async saveProduct() {
+                    const formData = new FormData();
+                    for (let key in this.productForm) {
+                        formData.append(key, this.productForm[key]);
+                    }
+                    for (let file of this.productImages) {
+                        if (file instanceof File) {
+                            formData.append('images', file);
+                        }
+                    }
+                    
+                    const res = await fetch('/api/products', { method: 'POST', body: formData });
+                    const data = await res.json();
+                    if (data.success) {
+                        this.showMessage('บันทึกสินค้าสำเร็จ', 'success');
+                        this.showProductModal = false;
+                        this.editingProduct = false;
+                        this.productForm = { id: null, code: '', name: '', type: 'product', stock: 0, unit: 'pcs', location: '', reorder_point: 0 };
+                        this.productImages = [];
+                        this.loadProducts();
+                        this.loadDashboard();
+                    } else {
+                        this.showMessage(data.message, 'error');
+                    }
+                },
+                async deleteProduct(id) {
+                    if (confirm('ยืนยันการลบสินค้านี้?')) {
+                        const res = await fetch(`/api/products/${id}`, { method: 'DELETE' });
+                        const data = await res.json();
+                        if (data.success) {
+                            this.showMessage('ลบสินค้าสำเร็จ', 'success');
+                            this.loadProducts();
+                            this.loadDashboard();
+                        } else {
+                            this.showMessage(data.message, 'error');
+                        }
+                    }
+                },
+                handleProductImages(e) {
+                    const newFiles = Array.from(e.target.files);
+                    this.productImages = this.productImages.filter(img => img.startsWith('/uploads')).concat(newFiles);
+                },
+                
+                // Machine Methods
+                editMachine(m) {
+                    this.editingMachine = true;
+                    this.machineForm = { ...m };
+                    this.machineImages = m.image_urls || [];
+                    this.showMachineModal = true;
+                },
+                async saveMachine() {
+                    const formData = new FormData();
+                    for (let key in this.machineForm) {
+                        formData.append(key, this.machineForm[key]);
+                    }
+                    for (let file of this.machineImages) {
+                        if (file instanceof File) {
+                            formData.append('images', file);
+                        }
+                    }
+                    
+                    const res = await fetch('/api/machines', { method: 'POST', body: formData });
+                    const data = await res.json();
+                    if (data.success) {
+                        this.showMessage('บันทึกเครื่องจักรสำเร็จ', 'success');
+                        this.showMachineModal = false;
+                        this.editingMachine = false;
+                        this.machineForm = { id: null, sn: '', model: '', name: '', stock: 1, location: '', parent_id: null };
+                        this.machineImages = [];
+                        this.loadMachines();
+                        this.loadDashboard();
+                    } else {
+                        this.showMessage(data.message, 'error');
+                    }
+                },
+                async deleteMachine(id) {
+                    if (confirm('ยืนยันการลบเครื่องจักรนี้?')) {
+                        const res = await fetch(`/api/machines/${id}`, { method: 'DELETE' });
+                        const data = await res.json();
+                        if (data.success) {
+                            this.showMessage('ลบเครื่องจักรสำเร็จ', 'success');
+                            this.loadMachines();
+                            this.loadDashboard();
+                        } else {
+                            this.showMessage(data.message, 'error');
+                        }
+                    }
+                },
+                handleMachineImages(e) {
+                    const newFiles = Array.from(e.target.files);
+                    this.machineImages = this.machineImages.filter(img => img.startsWith('/uploads')).concat(newFiles);
+                },
+                getMachineName(id) {
+                    const machine = this.machines.find(m => m.id === id);
+                    return machine ? machine.name : 'N/A';
+                },
+                getMachineAccessories(parentId) {
+                    return this.machines.filter(m => m.parent_id === parentId);
+                },
+                
+                // Transaction Methods
+                prepareTransaction(itemId, itemType, unit, type) {
+                    this.txForm = { 
+                        type: type, 
+                        subtype: type === 'receiving' ? 'stock_in' : 'stock_out', 
+                        item_id: itemId, 
+                        item_type: itemType, 
+                        quantity: 1, 
+                        unit: unit, 
+                        location: '', 
+                        sender: '', 
+                        receiver: '', 
+                        condition: 'good', 
+                        note: '' 
+                    };
+                    this.txImages = [];
+                    this.showTransactionModal = true;
+                },
+                handleTxImages(e) {
+                    const newFiles = Array.from(e.target.files);
+                    this.txImages = this.txImages.filter(img => img.startsWith('/uploads')).concat(newFiles);
+                },
+                updateItemType() {
+                    const prod = this.products.find(p => p.id == this.txForm.item_id);
+                    if (prod) {
+                        this.txForm.item_type = 'product';
+                        this.txForm.unit = prod.unit;
+                    } else {
+                        const mach = this.machines.find(m => m.id == this.txForm.item_id);
+                        if (mach) {
+                            this.txForm.item_type = 'machine';
+                            this.txForm.unit = 'unit';
+                        }
+                    }
+                },
+                async saveTransaction(type) {
+                    const formData = new FormData();
+                    formData.append('type', type);
+                    formData.append('subtype', this.txForm.subtype);
+                    formData.append('item_id', this.txForm.item_id);
+                    formData.append('item_type', this.txForm.item_type);
+                    formData.append('quantity', this.txForm.quantity);
+                    formData.append('unit', this.txForm.unit);
+                    formData.append('location', this.txForm.location);
+                    formData.append('sender', this.txForm.sender);
+                    formData.append('receiver', this.txForm.receiver);
+                    formData.append('condition', this.txForm.condition);
+                    formData.append('note', this.txForm.note);
+                    
+                    for (let file of this.txImages) {
+                        if (file instanceof File) {
+                            formData.append('images', file);
+                        }
+                    }
+                    
+                    const res = await fetch('/api/transactions', { method: 'POST', body: formData });
+                    const data = await res.json();
+                    if (data.success) {
+                        this.showMessage('บันทึกธุรกรรมสำเร็จ', 'success');
+                        this.showTransactionModal = false;
+                        this.resetTransaction();
+                        this.loadAllData();
+                    } else {
+                        this.showMessage(data.message, 'error');
+                    }
+                },
+                resetTransaction() {
+                    this.txForm = { type: '', subtype: '', item_id: null, item_type: '', quantity: 1, unit: '', location: '', sender: '', receiver: '', condition: 'good', note: '' };
+                    this.txImages = [];
+                },
+                
+                // Sourcing Methods
+                async saveSourcing() {
+                    const res = await fetch('/api/sourcing', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(this.sourcingForm)
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        this.showMessage('ส่งคำร้องขอสำเร็จ', 'success');
+                        this.showSourcingModal = false;
+                        this.sourcingForm = { item_id: null, item_type: 'product', item_name: '', note: '' };
+                        this.loadSourcing();
+                    } else {
+                        this.showMessage(data.message, 'error');
+                    }
+                },
+                async updateSourcingStatus(id, status) {
+                    const res = await fetch('/api/sourcing', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ id, status })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        this.loadSourcing();
+                    }
+                },
+                
+                // Settings Methods
+                async saveSettings() {
+                    const res = await fetch('/api/settings', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(this.settings)
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        this.showMessage('บันทึกการตั้งค่าสำเร็จ', 'success');
+                    } else {
+                        this.showMessage(data.message, 'error');
+                    }
+                },
+                applyTheme() {
+                    if (this.settings.theme === 'dark') {
+                        document.body.classList.add('dark-theme');
+                    } else {
+                        document.body.classList.remove('dark-theme');
+                    }
+                },
+                async createBackup() {
+                    if (confirm('สำรองข้อมูลทั้งหมด? (นี่อาจใช้เวลาสักครู่)')) {
+                        const res = await fetch('/api/admin/backup', { method: 'POST' });
+                        const data = await res.json();
+                        if (data.success) {
+                            this.showMessage('สำรองข้อมูลสำเร็จ: ' + data.backup_path, 'success');
+                        } else {
+                            this.showMessage(data.message, 'error');
+                        }
+                    }
+                },
+                async factoryReset() {
+                    if (confirm('⚠️ คำเตือน: การรีเซ็ตค่าโรงงานจะลบข้อมูลทั้งหมด! ยืนยันหรือไม่?')) {
+                        if (confirm('นี่คือการยืนยันครั้งที่สอง ข้อมูลจะหายไปตลอดกาล')) {
+                            const res = await fetch('/api/admin/factory-reset', { method: 'POST' });
+                            const data = await res.json();
+                            if (data.success) {
+                                this.showMessage('รีเซ็ตค่าโรงงานสำเร็จ กำลังเรียกหน้า...', 'success');
+                                setTimeout(() => location.reload(), 2000);
+                            } else {
+                                this.showMessage(data.message, 'error');
+                            }
+                        }
+                    }
+                },
+                
+                // Chart Methods
+                async initCharts() {
+                    const res = await fetch('/api/charts/dispensing-stats');
+                    const data = await res.json();
+                    
+                    // Product Dispensing Chart
+                    const productCtx = document.getElementById('productDispensingChart');
+                    if (productCtx && data.products.length > 0) {
+                        if (this.productDispensingChart) this.productDispensingChart.destroy();
+                        this.productDispensingChart = new Chart(productCtx, {
+                            type: 'bar',
+                            data: {
+                                labels: data.products.map(p => p.name),
+                                datasets: [{
+                                    label: 'จำนวนการเบิก',
+                                    data: data.products.map(p => p.count),
+                                    backgroundColor: '#0066cc'
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: { legend: { display: true } }
+                            }
+                        });
+                    }
+                    
+                    // Machine Dispensing Chart
+                    const machineCtx = document.getElementById('machineDispensingChart');
+                    if (machineCtx && data.machines.length > 0) {
+                        if (this.machineDispensingChart) this.machineDispensingChart.destroy();
+                        this.machineDispensingChart = new Chart(machineCtx, {
+                            type: 'bar',
+                            data: {
+                                labels: data.machines.map(m => m.name),
+                                datasets: [{
+                                    label: 'จำนวนการเบิก',
+                                    data: data.machines.map(m => m.count),
+                                    backgroundColor: '#009900'
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: { legend: { display: true } }
+                            }
+                        });
+                    }
+                },
+                async downloadDashboardPDF() {
+                    const element = document.querySelector('[v-if="currentPage === \'dashboard\'"]');
+                    if (element) {
+                        const opt = {
+                            margin: 10,
+                            filename: `dashboard_${new Date().toISOString().split('T')[0]}.pdf`,
+                            image: { type: 'jpeg', quality: 0.98 },
+                            html2canvas: { scale: 2 },
+                            jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+                        };
+                        html2pdf().set(opt).from(element).save();
+                    }
+                },
+                
+                // Helper Methods
+                getPageTitle() {
+                    const titles = {
+                        'dashboard': 'Dashboard',
+                        'products': 'จัดการสินค้า',
+                        'machines': 'จัดการเครื่องจักร',
+                        'receiving': 'บันทึกการรับเข้า',
+                        'dispensing': 'บันทึกการเบิกออก',
+                        'sourcing': 'การร้องขอ',
+                        'reports': 'รายงาน',
+                        'history': 'ประวัติ',
+                        'settings': 'ตั้งค่า'
+                    };
+                    return titles[this.currentPage] || 'Mori-Tech WMS';
+                },
+                getCurrentTime() {
+                    return new Date().toLocaleString('th-TH');
+                },
+                formatDate(ts) {
+                    return new Date(ts).toLocaleString('th-TH');
+                },
+                getItemName(id, type) {
+                    if (type === 'product') {
+                        const item = this.products.find(p => p.id == id);
+                        return item ? item.name : 'Unknown';
+                    } else if (type === 'machine') {
+                        const item = this.machines.find(m => m.id == id);
+                        return item ? item.name : 'Unknown';
+                    }
+                    return 'Unknown';
+                },
+                downloadReport(url) {
+                    window.location.href = url;
+                },
+                showMessage(text, type = 'success') {
+                    this.message = { text, type };
+                    setTimeout(() => { this.message = null; }, 3000);
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
